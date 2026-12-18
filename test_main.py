@@ -108,45 +108,6 @@ def run_time_evolution_experiment(condition, output_dir):
     )
     plot_evolution(result, output_dir, L, A, g, H, MODE, condition, INITIAL_CONDITIONS[condition])
 
-'''
-# --- EXPERIMENT 0: FINAL PROFILES---
-
-def run_profile_experiments(condition, output_dir):
-    """
-    Run alpha=0, 0.5 and 1 simulations.
-
-    Use the results for:
-        - Final height and velocity profiles.
-        - Discrete energy conservation.
-    """
-    print("\nFinal profiles experiment")
-    print("------------------------------------")
-    profile_results = {}
-    rows = []
-    for alpha in COMPARISON_ALPHAS:
-        print(f"  Initial condition: {condition}, alpha={alpha}")
-        result, error_h, error_u = run_one(
-            Nx=NX_STANDARD, alpha=alpha, courant=STANDARD_COURANT, condition=condition
-        )
-        profile_results[alpha] = result
-        rows.append(
-            [alpha, result.dt, result.courant, error_h, error_u, result.stable, result.stability_message]
-        )
-    plot_final_profiles(
-        profile_results,
-        output_dir,
-        L,
-        A,
-        H,
-        CG,
-        T,
-        MODE,
-        condition,
-        INITIAL_CONDITIONS[condition],
-        alpha_colours=ALPHA_COLOURS,
-    )
-'''
-
 # --- EXPERIMENT 1: TIME-STEP CONVERGENCE ---
 
 def run_timestep_convergence(condition, output_dir):
