@@ -2,8 +2,6 @@
 Title: Applying the Semi-Implicit Scheme to the 1D Linearised Shallow Water Equation
 Author: Maiurie Rasakulasuriar 
 
-main_shallow.py
-
 Runs all shallow-water experiments for three initial conditions.
 
 Experiments:
@@ -18,7 +16,6 @@ Each initial condition has its own output directory.
 
 import os
 import csv
-import numpy as np
 
 from test_process import (INITIAL_CONDITIONS, gravity_wave_speed, make_grid, initial_conditions,
                              semi_implicit_solver, final_errors)
@@ -217,7 +214,21 @@ def run_alpha_experiment(condition, output_dir):
         ["alpha", "actual_courant", "height_l2_error", "velocity_l2_error", "completed", "message"],
         rows,)
     plot_error_vs_alpha(ALPHA_VALUES, height_errors, velocity_errors, output_dir, INITIAL_CONDITIONS[condition])
-
+def run_profile_experiments(condition, output_dir):
+    """
+    Run alpha=0, 0.5 and 1 simulations.
+    Use the results for finding final height and velocity profiles.
+    """
+    print("\nFinal profiles experiment")
+    print("------------------------------------")
+    profile_results = {}
+    rows = []
+    for alpha in COMPARISON_ALPHAS:
+        print(f"  Initial condition: {condition}, alpha={alpha}")
+        result, error_h, error_u = run_one(Nx=NX_STANDARD, alpha=alpha, courant=STANDARD_COURANT, condition=condition)
+        profile_results[alpha] = result
+        rows.append([alpha, result.dt, result.courant, error_h, error_u, result.stable, result.stability_message])
+    plot_final_profiles(profile_results,output_dir,L,A,H,CG,T,MODE,condition,INITIAL_CONDITIONS[condition],alpha_colours=ALPHA_COLOURS,)
 
 # --- RUN ALL EXPERIMENTS FOR ONE INITIAL CONDITION ---
 
@@ -231,7 +242,7 @@ def run_condition(condition):
     print("=" * 65)
     run_alpha_experiment(condition, output_dir)
     run_spatial_convergence(condition, output_dir)
-    #run_profile_experiments(condition, output_dir)
+    run_profile_experiments(condition, output_dir)
     run_time_evolution_experiment(condition, output_dir)
     run_timestep_convergence(condition, output_dir)
     print("\nFinished:", label)

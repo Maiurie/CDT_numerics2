@@ -2,8 +2,6 @@
 Title: Applying the Semi-Implicit Scheme to the 1D Linearised Shallow Water Equation
 Author: Maiurie Rasakulasuriar 
 
-plot_shallow.py
-
 Plotting functions for the linearised shallow-water model.
 All plots include the name of the initial condition in the title.
 """

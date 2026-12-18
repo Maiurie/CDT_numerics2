@@ -1,5 +1,6 @@
 """
-process_shallow.py
+Title: Applying the Semi-Implicit Scheme to the 1D Linearised Shallow Water Equation
+Author: Maiurie Rasakulasuriar 
 
 Solver for the linearised shallow-water equations on a periodic staggered C-grid:
     u_t + g h_x = 0,    h_t + H u_x = 0
